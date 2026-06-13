@@ -1,0 +1,6 @@
+{
+  "name": "Huella Verde",
+  "description": "Landing page para el proyecto ecológico Huella Verde.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
