@@ -19,12 +19,19 @@ import {
   Heart,
   ChevronRight,
   Calculator,
-  ArrowRight
+  ArrowRight,
+  Video,
+  Play
 } from "lucide-react";
 import CenmaLogo from "./CenmaLogo";
 import AgecLogo from "./AgecLogo";
 import HuellaVerdeLogo from "./HuellaVerdeLogo";
 import HuellaVerdeAvatar from "./HuellaVerdeAvatar";
+
+// @ts-ignore
+import video1 from "../video1.mp4";
+// @ts-ignore
+import video2 from "../video2.mp4";
 
 interface CenmaLandingProps {
   onBack: () => void;
@@ -241,7 +248,7 @@ export default function CenmaLanding({ onBack }: CenmaLandingProps) {
             <div className="flex flex-col items-center text-center">
               <HuellaVerdeAvatar 
                 className="w-24 h-24 mb-2 shrink-0" 
-                speechBubbleText="¡Hola! Soy Verdito. Te invito a explorar qué diseñó cada curso para construirme e implementar este portal digital en su totalidad. ¡Un gran esfuerzo colaborativo!" 
+                speechBubbleText="¡Hola! Soy Huellita. Te invito a explorar qué diseñó cada curso para construirme e implementar este portal digital en su totalidad. ¡Un gran esfuerzo colaborativo!" 
                 bubblePosition="top" 
                 animateWaving={true} 
               />
@@ -315,6 +322,48 @@ export default function CenmaLanding({ onBack }: CenmaLandingProps) {
           </div>
         </div>
 
+      </div>
+
+      {/* Gallery / Interactive Video presentation Section */}
+      <div className="max-w-7xl mx-auto px-6 mt-16 sm:mt-24">
+        <div className="border-b border-slate-100 pb-4 mb-8">
+          <h3 className="text-2xl font-display font-medium text-slate-900">
+            Registros y Presentación en Aula
+          </h3>
+          <p className="text-slate-500 text-xs sm:text-sm mt-1">
+            Producciones audiovisuales del proyecto "Huella Verde Digital" del CENMA N.º 73.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="space-y-2">
+            <span className="text-xs font-mono font-bold text-emerald-600 uppercase tracking-widest block">
+              Video 1: Concientización Ecológica - Huellita
+            </span>
+            <div className="rounded-2xl overflow-hidden bg-black border border-slate-200 shadow-lg aspect-video flex">
+              <video 
+                src={video1} 
+                controls 
+                className="w-full h-full object-contain"
+                preload="metadata"
+              />
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <span className="text-xs font-mono font-bold text-blue-600 uppercase tracking-widest block">
+              Video 2: Compromiso y Mensaje de Huellita
+            </span>
+            <div className="rounded-2xl overflow-hidden bg-black border border-slate-200 shadow-lg aspect-video flex">
+              <video 
+                src={video2} 
+                controls 
+                className="w-full h-full object-contain"
+                preload="metadata"
+              />
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* Synthesis Section: Un Proyecto, Cinco Cursos, Un Mismo Objetivo */}

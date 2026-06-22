@@ -37,13 +37,14 @@ import HuellaVerdeAvatar from "./components/HuellaVerdeAvatar";
 import CenmaLogo from "./components/CenmaLogo";
 import AgecLogo from "./components/AgecLogo";
 import CenmaLanding from "./components/CenmaLanding";
+import Dashboard from "./components/Dashboard";
 
 // Static Data
 import { SDG_TARGETS, BENEFIT_ITEMS } from "./data";
 
 export default function App() {
-  // Active subview: standard landing vs CENMA school landing
-  const [activeView, setActiveView] = useState<"home" | "cenma">("home");
+  // Active subview: standard landing vs CENMA school landing vs Dashboard
+  const [activeView, setActiveView] = useState<"home" | "cenma" | "dashboard">("home");
 
   // Mobile navigation state
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
@@ -204,7 +205,16 @@ export default function App() {
           </nav>
 
           {/* CTA Header Actions */}
-          <div className="hidden lg:flex items-center gap-4">
+          <div className="hidden lg:flex items-center gap-3">
+            <button
+              onClick={() => {
+                setActiveView("dashboard");
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+              className="px-4 py-2 bg-slate-950 duration-300 hover:bg-slate-900 border-2 border-slate-200/20 text-slate-100 text-xs font-bold rounded-full transition-all cursor-pointer flex items-center gap-1.5 hover:border-slate-300/30"
+            >
+              <span>Dashboard Comunal 📊</span>
+            </button>
             <button
               onClick={() => {
                 setActiveView("cenma");
@@ -234,14 +244,24 @@ export default function App() {
             <button onClick={() => scrollTo("simulator-section")} className="block w-full text-left py-2 text-slate-600 hover:text-brand-700 font-semibold text-sm">Simulador</button>
             <button onClick={() => scrollTo("city-builder-section")} className="block w-full text-left py-2 text-slate-600 hover:text-brand-700 font-semibold text-sm">Modo Ciudad</button>
             <button onClick={() => scrollTo("sdg-section")} className="block w-full text-left py-2 text-slate-600 hover:text-brand-700 font-semibold text-sm">ODS</button>
-            <div className="pt-2">
+            <div className="grid grid-cols-2 gap-2 pt-2">
+              <button 
+                onClick={() => {
+                  setActiveView("dashboard");
+                  setIsMobileMenuOpen(false);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }} 
+                className="w-full text-center py-2.5 rounded-full bg-slate-900 border border-slate-800 text-white font-semibold text-[10.5px] cursor-pointer"
+              >
+                Dashboard 📊
+              </button>
               <button 
                 onClick={() => {
                   setActiveView("cenma");
                   setIsMobileMenuOpen(false);
                   window.scrollTo({ top: 0, behavior: "smooth" });
                 }} 
-                className="w-full text-center py-2.5 rounded-full bg-brand-500 hover:bg-brand-600 text-white font-semibold text-xs"
+                className="w-full text-center py-2.5 rounded-full bg-brand-500 hover:bg-brand-600 text-white font-semibold text-[10.5px] cursor-pointer"
               >
                 Proyecto CENMA 🎓
               </button>
@@ -252,6 +272,8 @@ export default function App() {
 
       {activeView === "cenma" ? (
         <CenmaLanding onBack={() => { setActiveView("home"); window.scrollTo({ top: 0, behavior: "smooth" }); }} />
+      ) : activeView === "dashboard" ? (
+        <Dashboard onBack={() => { setActiveView("home"); window.scrollTo({ top: 0, behavior: "smooth" }); }} />
       ) : (
         <>
           {/* Hero Section */}
@@ -320,7 +342,7 @@ export default function App() {
             <div className="mb-6 relative z-30 scale-100 md:scale-105 transition-all">
               <HuellaVerdeAvatar 
                 className="w-48 h-48 sm:w-56 sm:h-56" 
-                speechBubbleText="¡Hola! Soy Verdito 🌿 protector de la biodiversidad de Río Cuarto. Estoy acá para guiarte hacia un estilo de vida de Carbono Cero. ¡Empezá simulando tu impacto abajo!" 
+                speechBubbleText="¡Hola! Soy Huellita 🌿 protectora de la biodiversidad de Río Cuarto. Estoy acá para guiarte hacia un estilo de vida de Carbono Cero. ¡Empezá simulando tu impacto abajo!" 
                 bubblePosition="top"
               />
             </div>

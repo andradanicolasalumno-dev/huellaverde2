@@ -373,7 +373,7 @@ export default function HuellaVerdeAvatar({
         <div className="relative bg-white text-slate-800 p-4 rounded-3xl border-2 border-emerald-100 shadow-xl max-w-sm text-xs md:text-sm font-semibold leading-relaxed">
           <div className="flex items-center gap-1.5 text-brand-700 font-bold mb-1">
             <span className="w-1.5 h-1.5 rounded-full bg-brand-500 animate-ping" />
-            <span>Verdito Dice:</span>
+            <span>Huellita Dice:</span>
           </div>
           <p className="text-slate-650 font-normal leading-relaxed">
             {speechBubbleText}

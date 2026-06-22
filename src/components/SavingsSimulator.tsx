@@ -219,7 +219,7 @@ export default function SavingsSimulator() {
                         ? "🚿 ¡Buenísimo con la Válvula de Flujo! Una pequeña instalación que evita miles de litros de derroche hídrico al año."
                         : hasThermalInsulation
                           ? "🧱 ¡El Aislamiento Térmico es clave! Logra estabilizar la temperatura interior para demandar mucho menos gas de calefacción."
-                          : "🌱 ¡Hola! Soy Verdito. Te sugiero activar alguna de las tecnologías de Huella Verde arriba para simular tu ahorro inmediato."
+                          : "🌱 ¡Hola! Soy Huellita. Te sugiero activar alguna de las tecnologías de Huella Verde arriba para simular tu ahorro inmediato."
               }
               bubblePosition="right"
               animateWaving={true}
